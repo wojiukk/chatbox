@@ -5,6 +5,7 @@ import { getDefaultStore } from 'jotai'
 import i18n from '@/i18n'
 import { getLogger } from '@/lib/utils'
 import { sessionStartupRecovery } from '@/packages/session-startup-recovery'
+import { initMainProcessTokenUsage } from '@/packages/token-usage'
 import platform from '@/platform'
 import { router } from '@/router'
 import { initSessionPresentationBindings } from '@/session-bootstrap'
@@ -62,6 +63,7 @@ export async function initializeRenderer(): Promise<void> {
     router.subscribe('onResolved', ({ hrefChanged }) => onResolved(hrefChanged))
   })
   void initJkTracking()
+  initMainProcessTokenUsage()
 
   if (migrationError !== undefined) {
     const migrationErrorContext = getMigrationErrorContext(migrationError)
