@@ -1,3 +1,4 @@
+import type { ModelCallScenario } from './token-usage-recording'
 import type { JSONValue, ModelMessage, PrepareStepFunction, TextStreamPart, ToolSet } from 'ai'
 import {
   type MessageContentParts,
@@ -77,6 +78,7 @@ export interface CallChatCompletionOptions<Tools extends ToolSet = ToolSet> {
   tools?: Tools
   providerOptions?: ProviderOptions
   maxSteps?: number
+  scenario?: ModelCallScenario
 }
 
 export interface ResultChange {
