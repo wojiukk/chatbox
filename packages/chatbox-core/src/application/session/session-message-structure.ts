@@ -3,7 +3,6 @@ import type { SessionMessageStructureOperation } from '../../ports/session-struc
 import { isActionAvailableInMode, resolveSessionMode } from '../../session/mode-policy'
 import type { MessageRow } from '../../session/session-tree/types'
 import { MessageAnchorNotFoundError } from './message-command-types'
-import { planForkStructure } from './session-fork-command'
 import { planSessionCommand } from './session-command'
 import {
   assertNewMessages,
@@ -50,29 +49,10 @@ export async function planMessageStructure(
     const target = await readMetadata(reader, operation.messageId)
     if (!target) throw new Error(`Message ${operation.messageId} not found`)
     await assertStructureGuard(reader, operation.guard, target)
-    let parentId = target.parentMessageId
-    let pivot: Awaited<ReturnType<typeof readMetadata>>
-    while (parentId) {
-      const ancestors = await reader.relations(target.threadId, { kind: 'ancestors', messageId: parentId }, 200)
-      if (!ancestors.length) throw new Error('Missing retry predecessor')
-      pivot = ancestors.find((row) => row.kind !== 'summary')
-      if (pivot) break
-      parentId = ancestors.at(-1)!.parentMessageId
-    }
-    if (pivot) {
-      const fork = await planForkStructure(reader, {
-        action: 'fork-create',
-        pivotId: pivot.messageId,
-        identity: operation.identity,
-        append: [operation.reply],
-        guard: operation.guard,
-      })
-      if (!fork.result.applied) throw new Error('Unable to create retry branch')
-      fork.result.replyMessageId = operation.reply.id
-      return fork
-    }
     const original = (await reader.messages([target.messageId]))[0]
     if (!original) throw new Error('Missing retry message')
+    // Fork-local: regenerate overwrites the existing reply in place instead of
+    // creating a new sibling branch under the nearest non-summary ancestor.
     return {
       ...planSessionCommand(
         { record: reader.record, revision: reader.revision, thread: reader.activeThread },
