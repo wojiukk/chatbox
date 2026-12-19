@@ -79,6 +79,7 @@ import {
   setStoreBlob,
   store,
 } from './store-node'
+import { registerTokenUsageHandlers } from './token-usage'
 import * as windowState from './window_state'
 import { loadWorkspaceInstructions } from './workspace-instructions'
 
@@ -874,6 +875,7 @@ app.on('open-url', async (_event, url) => {
 // --------- IPC 监听 ---------
 
 registerFileTransferIpc()
+registerTokenUsageHandlers()
 
 ipcMain.handle('getStoreValue', (event, key) => {
   return store.get(key)
