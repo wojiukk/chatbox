@@ -8,6 +8,7 @@ import { createAfetch } from '../../shared/request/request'
 import type { SessionSettings } from '../../shared/types'
 import type { ApiRequestOptions, ModelDependencies } from '../../shared/types/adapters'
 import { getConfig, getSettings } from '../store-node'
+import { getMainTokenUsage } from '../token-usage'
 import { sentry } from './sentry'
 
 export async function createModelDependencies(): Promise<ModelDependencies> {
@@ -62,6 +63,7 @@ export async function createModelDependencies(): Promise<ModelDependencies> {
       },
     },
     sentry,
+    tokenUsage: getMainTokenUsage(),
     getRemoteConfig: () => {
       // Main层的远程配置，暂时不需要用到
       throw new Error('Not implemented')
