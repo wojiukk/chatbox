@@ -6,6 +6,7 @@ import {
   IconBook,
   IconBrain,
   IconCategory,
+  IconChartBar,
   IconCircleDottedLetterM,
   IconDatabase,
   IconInfoCircle,
@@ -30,6 +31,7 @@ export type SettingsPageKey =
   | 'chatbox-ai'
   | 'provider'
   | 'default-models'
+  | 'token-usage'
   | 'web-search'
   | 'mcp'
   | 'knowledge-base'
@@ -89,6 +91,7 @@ export function getSettingsNavGroups(): SettingsNavGroup[] {
           icon: IconListDetails,
           testId: TestId.settings.navDefaultModels,
         },
+        { key: 'token-usage', label: 'Token Usage', icon: IconChartBar },
       ],
     },
     { title: 'Capabilities', items: capabilities },
