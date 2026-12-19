@@ -3,6 +3,7 @@ import '@shared/providers/builtin-registration'
 
 export { createAfetch, type FetchImplementation } from '@shared/request/request'
 export type { ModelInterface } from '@shared/models/types'
+export type { TokenUsageRecorder } from '@shared/models/token-usage-recording'
 export {
   getAllProviders,
   getBuiltinProviderIds,
