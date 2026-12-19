@@ -78,6 +78,7 @@ const electronHandler: ElectronIPC = {
   },
   onSkillsBuiltinUpdated: createListener('skills:builtin-updated'),
   onBuiltInBrowserTabs: createListener('built-in-browser:tabs'),
+  onTokenUsageRecorded: createListener('token-usage:recorded'),
 
   // Auto-updater events
   onUpdaterChecking: createListener('updater:checking'),
