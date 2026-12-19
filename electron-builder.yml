@@ -38,7 +38,7 @@ afterSign: .erb/scripts/notarize.js
 #   releaseNotes: See the changelog for details
 
 mac:
-  # 极简版：同时产出 arm64 + x64 两份，不加 ${arch} 会互相覆盖
+  # 极简版：产物名带 ${arch}，避免同名覆盖
   artifactName: ${productName}-${version}-${arch}.${ext}
   # macOS uses .lproj names; electron-builder matches them exactly.
   electronLanguages:
@@ -59,11 +59,11 @@ mac:
     - tr
   notarize: false
   category: public.app-category.developer-tools
+  # 自用：只构建 Apple Silicon（M 系列）arm64，只产出 dmg，不再产出 x64 与自动更新用的 zip
   target:
-    target: default
+    target: dmg
     arch:
       - arm64
-      - x64
   type: distribution
   hardenedRuntime: true
   entitlements: assets/entitlements.mac.plist
@@ -80,11 +80,11 @@ dmg:
       path: /Applications
 
 win:
+  # 自用：只构建 x64
   target:
     - target: nsis
       arch:
         - x64
-        - arm64
   verifyUpdateCodeSignature: false
   artifactName: ${productName}-${version}-Setup.${ext}
   signtoolOptions:
